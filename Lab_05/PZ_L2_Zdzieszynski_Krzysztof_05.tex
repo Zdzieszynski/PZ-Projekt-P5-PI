@@ -6,6 +6,7 @@
 \usepackage{geometry}
 \usepackage{booktabs}
 \usepackage{float}
+\usepackage[hidelinks]{hyperref}
 \geometry{margin=2.5cm}
 
 \title{\textbf{Programowanie Zaawansowane -- Projekt P5}\\[0.5em]\large Wielow\k{a}tkowe obliczanie liczby $\pi$ z wykorzystaniem biblioteki \texttt{std::thread} oraz wyra\.{z}e\'{n} lambda}
@@ -89,17 +90,15 @@ Na podstawie przeprowadzonych pomiar\'{o}w oraz wygenerowanych wykres\'{o}w mo\.
 \begin{figure}[H]\centering\includegraphics[width=0.9\textwidth]{Zadania/Zrzuty/02_menedzer_zadan.png}\caption{Zrzut ekranu: \texttt{02\_menedzer\_zadan.png}}\end{figure}
 
 \section{Dokumentacja prompt\'{o}w oraz konsultacja z drugim modelem AI}
-W trakcie realizacji projektu zastosowano podej\'{s}cie iteracyjne (\textit{pair programming}) oraz konsultacj\k{e} pomi\k{e}dzy dwoma niezale\.{z}nymi modelami AI w celu weryfikacji architektury, kompilacji i poprawno\'{s}ci algorytmu:
-\begin{itemize}
-    \item \textbf{G\l{}\'{o}wne prompty u\.{z}yte podczas tworzenia rozwi\k{a}zania:}
-    \begin{enumerate}
-        \item \textit{,,Zaprojektuj architektur\k{e} programu w C++ obliczaj\k{a}cego liczb\k{e} PI metod\k{a} ca\l{}kowania numerycznego z u\.{z}yciem biblioteki standardowej thread oraz wyra\.{z}e\'{n} lambda, obs\l{}uguj\k{a}cego konfiguracj\k{e} podzia\l{}\'{o}w i liczby w\k{a}tk\'{o}w 1--50.''}
-        \item \textit{,,Zoptymalizuj kod C++ pod k\k{a}tem unikania false sharing oraz przygotuj komentarze w standardzie Doxygen.''}
-        \item \textit{,,Napisz skrypt automatyzuj\k{a}cy w Pythonie (zbieracz), kt\'{o}ry skompiluje kod z flag\k{a} -O3, przeprowadzi testy dla 3 g\k{e}sto\'{s}ci podzia\l{}u i 1--50 w\k{a}tk\'{o}w, wygeneruje wykresy matplotlib oraz z\l{}o\.{z}y dokument LaTeX.''}
-    \end{enumerate}
-    \item \textbf{Wnioski z weryfikacji w drugim czacie AI:} Konsultacja z drugim modelem potwierdzi\l{}a przewag\k{e} ca\l{}ki $\int_0^1 \frac{4}{1+x^2}\,dx$ obliczanej metod\k{a} punktu \'{s}rodkowego nad wariantem z funkcj\k{a} \texttt{std::sqrt} (brak kosztownego pierwiastkowania w p\k{e}tli oraz mniejszy b\l{}\k{a}d kwadratury rz\k{e}du $O(h^2)$), a tak\.{z}e zweryfikowa\l{}a poprawno\'{s}\'{c} konfiguracji \'{s}rodowiska kompilatora GCC/MinGW (MSYS2 UCRT64) pod systemem Windows.
-\end{itemize}
-
+W trakcie realizacji projektu zastosowano podej\'{s}cie iteracyjne (\textit{pair programming}) oraz konsultacj\k{e} pomi\k{e}dzy dwoma niezale\.{z}nymi modelami AI w celu weryfikacji architektury, kompilacji i poprawno\'{s}ci algorytmu. Poni\.{z}ej zestawiono g\l{}\'{o}wne prompty wydane czatowi AI przez autora podczas powstawania projektu:
+\begin{enumerate}
+    \item \textit{,,Zanim cokolwiek zrobisz, wsp\'{o}lnie we\'{z}my decyzje -- zaprojektujmy architektur\k{e} programu w C++ (biblioteka thread, wyra\.{z}enia lambda, konfiguracja podzia\l{}\'{o}w i w\k{a}tk\'{o}w 1--50) oraz skryptu automatyzuj\k{a}cego (zbieracza) w Pythonie.''}
+    \item \textit{,,Czy mo\.{z}na zastosowa\'{c} wz\'{o}r na $\pi$, kt\'{o}ry odkry\l{} indyjski matematyk (Srinivasa Ramanujan)? Przeanalizuj jego zbie\.{z}no\'{s}\'{c} wzgl\k{e}dem ca\l{}kowania numerycznego.''}
+    \item \textit{,,Zbuduj struktur\k{e} projektu analogiczn\k{a} do wcze\'{s}niejszych laboratori\'{o}w (SO i ZDK), wraz ze zbieraczem generuj\k{a}cym wykresy oraz raport w LaTeX-u i dokumentacj\k{a} w systemie Doxygen (w tym w formacie PDF).''}
+    \item \textit{,,Stw\'{o}rzmy dodatkowy kod por\'{o}wnawczy dla szeregu Ramanujana oraz algorytmu Gaussa--Legendre'a, aby empirycznie pokaza\'{c} na wykresie, dlaczego przy metodach szybko zbie\.{z}nych czas nie maleje wraz ze wzrostem liczby w\k{a}tk\'{o}w.''}
+    \item \textit{,,Zweryfikuj kod i struktur\k{e} sprawozdania z drugim niezale\.{z}nym agentem AI, skonfiguruj kompilator GCC/MinGW pod Windows oraz uzupe\l{}nij analiz\k{e} Mened\.{z}era zada\'{n}, por\'{o}wnanie z GitHub Copilotem i wnioski o przysz\l{}o\'{s}ci AI.''}
+\end{enumerate}
+\textbf{Wnioski z weryfikacji w drugim czacie AI:} Konsultacja z drugim modelem potwierdzi\l{}a przewag\k{e} ca\l{}ki $\int_0^1 \frac{4}{1+x^2}\,dx$ obliczanej metod\k{a} punktu \'{s}rodkowego nad wariantem z funkcj\k{a} \texttt{std::sqrt} (brak kosztownego pierwiastkowania w p\k{e}tli oraz mniejszy b\l{}\k{a}d kwadratury rz\k{e}du $O(h^2)$), a tak\.{z}e zweryfikowa\l{}a kompletno\'{s}\'{c} wszystkich sekcji wymaganych w specyfikacji projektu.
 
 \section{Analiza Mened\.{z}era zada\'{n} systemu Windows}
 Podczas wykonywania oblicze\'{n} dla $3\,000\,000\,000$ podzia\l{}\'{o}w obserwowano zachowanie procesu \texttt{pi\_calc.exe} w Mened\.{z}erze zada\'{n} systemu Windows (zak\l{}adka \textit{Wydajno\'{s}\'{c} $\rightarrow$ Procesor}, widok procesor\'{o}w logicznych):
@@ -122,6 +121,11 @@ Na podstawie do\'{s}wiadcze\'{n} z poprzednich projekt\'{o}w (realizowanych z wt
     \item \textbf{Zagro\.{z}enia:} Ryzyko halucynacji (proponowanie nieistniej\k{a}cych funkcji lub b\l{}\k{e}dnych flag kompilatora), bezkrytyczne wklejanie kodu bez jego zrozumienia, potencjalne luki bezpiecze\'{n}stwa oraz kwestie poufno\'{s}ci kodu i praw autorskich.
     \item \textbf{Przysz\l{}o\'{s}\'{c} AI w in\.{z}ynierii oprogramowania:} Rola programisty ewoluuje w stron\k{e} \textit{architekta i recenzenta} system\'{o}w. Autonomiczni agenci koduj\k{a}cy b\k{e}d\k{a} przejmowa\'{c} rutynow\k{a} implementacj\k{e}, generowanie test\'{o}w jednostkowych oraz utrzymanie dokumentacji, podczas gdy kluczow\k{a} kompetencj\k{a} cz\l{}owieka pozostanie precyzyjne definiowanie wymaga\'{n}, weryfikacja poprawno\'{s}ci oraz optymalizacja architektury.
 \end{itemize}
+
+
+\section{Repozytorium kodu \'{z}r\'{o}d\l{}owego (GitHub)}
+Kompletny kod \'{z}r\'{o}d\l{}owy programu C++, skrypt automatyzuj\k{a}cy w Pythonie, konfiguracja Doxygen oraz pliki \'{z}r\'{o}d\l{}owe sprawozdania dost\k{e}pne s\k{a} w publicznym repozytorium GitHub:\\[0.5em]
+\url{https://github.comZdzieszynski/PZ-Projekt-P5-PI}
 
 \appendix
 \section{Dodatek: Eksperyment por\'{o}wnawczy (Ramanujan oraz Gauss--Legendre)}
