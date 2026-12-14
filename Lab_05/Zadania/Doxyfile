@@ -1,0 +1,15 @@
+PROJECT_NAME           = "Programowanie Zaawansowane - Projekt P5"
+PROJECT_BRIEF          = "Wielowatkowe obliczanie liczby PI (std::thread, wyrazenia lambda)"
+OUTPUT_DIRECTORY       = ./docs
+INPUT                  = ./src
+RECURSIVE              = YES
+FILE_PATTERNS          = *.cpp *.h *.hpp
+OUTPUT_LANGUAGE        = Polish
+EXTRACT_ALL            = YES
+EXTRACT_PRIVATE        = YES
+EXTRACT_STATIC         = YES
+SOURCE_BROWSER         = YES
+INLINE_SOURCES         = YES
+GENERATE_HTML          = YES
+GENERATE_LATEX         = YES
+LATEX_OUTPUT           = latex

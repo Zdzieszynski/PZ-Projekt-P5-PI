@@ -1,0 +1,7 @@
+*.exe
+*.aux
+*.log
+*.out
+*.toc
+Lab_05/Zadania/docs/
+__pycache__/

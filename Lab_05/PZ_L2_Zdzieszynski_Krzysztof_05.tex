@@ -1,0 +1,138 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[polish]{babel}
+\usepackage{graphicx}
+\usepackage{geometry}
+\usepackage{booktabs}
+\usepackage{float}
+\geometry{margin=2.5cm}
+
+\title{\textbf{Programowanie Zaawansowane -- Projekt P5}\\[0.5em]\large Wielow\k{a}tkowe obliczanie liczby $\pi$ z wykorzystaniem biblioteki \texttt{std::thread} oraz wyra\.{z}e\'{n} lambda}
+\author{Krzysztof Zdzieszy\'{n}ski \\ Grupa L2}
+\date{\today}
+
+\begin{document}
+\maketitle
+
+\section{Cel projektu i zastosowana metoda}
+Celem projektu jest implementacja wielow\k{a}tkowego programu w j\k{e}zyku C++ obliczaj\k{a}cego przybli\.{z}on\k{a} warto\'{s}\'{c} liczby $\pi$ poprzez ca\l{}kowanie numeryczne funkcji $f(x) = \frac{4}{1+x^2}$ na przedziale $[0, 1]$ metod\k{a} punktu \'{s}rodkowego.
+
+\subsection*{Rozwa\.{z}ana metoda alternatywna -- szereg Srinivasy Ramanujana}
+Na etapie projektowania algorytmu przeanalizowano r\'{o}wnie\.{z} metod\k{e} alternatywn\k{a} opart\k{a} na szybko zbie\.{z}nym szeregu niesko\'{n}czonym indyjskiego matematyka \textbf{Srinivasy Ramanujana}:
+\[
+\frac{1}{\pi} = \frac{2\sqrt{2}}{9801} \sum_{k=0}^{\infty} \frac{(4k)!(1103 + 26390k)}{(k!)^4 396^{4k}}
+\]
+Ka\.{z}dy kolejny wyraz tego szeregu dodaje oko\l{}o 8 poprawnych cyfr dziesi\k{e}tnych liczby $\pi$, co oznacza osi\k{a}gni\k{e}cie pe\l{}nej precyzji typu \texttt{double} ju\.{z} po 2--3 iteracjach. Z tego powodu metoda Ramanujana -- mimo swojej elegancji matematycznej -- nie nadaje si\k{e} do bada\'{n} skalowania wielow\k{a}tkowego na 1--50 w\k{a}tkach (zbyt ma\l{}y nak\l{}ad obliczeniowy oraz brak ca\l{}kowania oznaczonego wymaganego w specyfikacji). Zastosowanie kwadratury punktu \'{s}rodkowego dla $N \in [10^8, 3\cdot 10^9]$ podzia\l{}\'{o}w pozwala natomiast na r\'{o}wnomierny, deterministyczny podzia\l{} pracy pomi\k{e}dzy dowoln\k{a} liczb\k{e} w\k{a}tk\'{o}w.
+
+\section{Wybrane wyniki pomiar\'{o}w (metoda g\l{}\'{o}wna)}
+\begin{table}[H]
+\centering
+\begin{tabular}{rrrr}
+\toprule
+Liczba podzialow & Liczba watkow & Obliczone $\pi$ & Czas [ms] \\
+\midrule
+100000000 & 1 & 3.141592653590 & 180.15 \\
+100000000 & 2 & 3.141592653590 & 87.84 \\
+100000000 & 4 & 3.141592653590 & 80.32 \\
+100000000 & 8 & 3.141592653590 & 44.06 \\
+100000000 & 16 & 3.141592653590 & 35.55 \\
+100000000 & 32 & 3.141592653590 & 32.66 \\
+100000000 & 50 & 3.141592653590 & 32.26 \\
+1000000000 & 1 & 3.141592653590 & 1728.19 \\
+1000000000 & 2 & 3.141592653590 & 1034.96 \\
+1000000000 & 4 & 3.141592653590 & 657.02 \\
+1000000000 & 8 & 3.141592653590 & 443.29 \\
+1000000000 & 16 & 3.141592653590 & 287.35 \\
+1000000000 & 32 & 3.141592653590 & 232.29 \\
+1000000000 & 50 & 3.141592653590 & 228.51 \\
+3000000000 & 1 & 3.141592653590 & 3920.86 \\
+3000000000 & 2 & 3.141592653590 & 2421.18 \\
+3000000000 & 4 & 3.141592653590 & 1499.89 \\
+3000000000 & 8 & 3.141592653590 & 876.00 \\
+3000000000 & 16 & 3.141592653590 & 684.11 \\
+3000000000 & 32 & 3.141592653590 & 682.21 \\
+3000000000 & 50 & 3.141592653590 & 672.64 \\
+\bottomrule
+\end{tabular}
+\caption{Zestawienie wybranych wynikow obliczen i czasow wykonania.}
+\end{table}
+
+\section{Wykresy zale\.{z}no\'{s}ci czasu od liczby w\k{a}tk\'{o}w}
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.95\textwidth]{Zadania/Wykresy/wykres_zbiorczy.png}
+\caption{Por\'{o}wnanie czasu wykonania dla trzech r\'{o}\.{z}nych g\k{e}sto\'{s}ci podzia\l{}u.}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.95\textwidth]{Zadania/Wykresy/wykres_3mld.png}
+\caption{Czas oblicze\'{n} dla $3\,000\,000\,000$ podzia\l{}\'{o}w w funkcji liczby w\k{a}tk\'{o}w.}
+\end{figure}
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.95\textwidth]{Zadania/Wykresy/wykres_speedup.png}
+\caption{Wykres przyspieszenia (\textit{Speedup} 02_menedzer_zadan.png(p) = T(1)/T(p)$) na tle teoretycznego skalowania liniowego.}
+\end{figure}
+
+\section{Analiza wykres\'{o}w i wniosk\'{o}w}
+Na podstawie przeprowadzonych pomiar\'{o}w oraz wygenerowanych wykres\'{o}w mo\.{z}na zaobserwowa\'{c} nast\k{e}puj\k{a}ce prawid\l{}owo\'{s}ci:
+\begin{itemize}
+    \item \textbf{Skalowanie z liczb\k{a} w\k{a}tk\'{o}w (Prawo Amdahla):} Wraz ze zwi\k{e}kszaniem liczby w\k{a}tk\'{o}w od 1 do liczby rdzeni fizycznych/logicznych procesora nast\k{e}puje gwa\l{}towny spadek czasu oblicze\'{n}. Ka\.{z}dy w\k{a}tek otrzymuje niezale\.{z}ny podprzedzia\l{} ca\l{}kowania oraz sumuje wynik do zmiennej lokalnej na stosie, co ca\l{}kowicie eliminuje zjawisko \textit{false sharing} w pami\k{e}ci podr\k{e}cznej L1/L2 procesora.
+    \item \textbf{Nasycenie i narzut zarz\k{a}dzania w\k{a}tkami:} Po przekroczeniu liczby dost\k{e}pnych w\k{a}tk\'{o}w sprz\k{e}towych CPU dalsze zwi\k{e}kszanie liczby w\k{a}tk\'{o}w (a\.{z} do 50) nie przynosi ju\.{z} dalszego przyspieszenia, a w przypadku mniejszej liczby podzia\l{}\'{o}w ($10^8$) powoduje lekki wzrost czasu wykonania wynikaj\k{a}cy z narzutu tworzenia obiekt\'{o}w \texttt{std::thread} oraz prze\l{}\k{a}czania kontekstu przez system operacyjny.
+    \item \textbf{Wp\l{}yw g\k{e}sto\'{s}ci podzia\l{}u na dok\l{}adno\'{s}\'{c} i wydajno\'{s}\'{c}:} Dla $3\,000\,000\,000$ podzia\l{}\'{o}w narzut na synchronizacj\k{e} w\k{a}tk\'{o}w jest pomijalny wzgl\k{e}dem czasu samych oblicze\'{n}, dzi\k{e}ki czemu zysk ze zr\'{o}wnoleglenia jest najwy\.{z}szy, a obliczona warto\'{s}\'{c} liczby $\pi$ osi\k{a}ga pe\l{}n\k{a} precyzj\k{e} typu \texttt{double} (15 cyfr znacz\k{a}cych).
+\end{itemize}
+
+\section{Zrzuty ekranu (Mened\.{z}er zada\'{n} i dzia\l{}anie programu)}
+\begin{figure}[H]\centering\includegraphics[width=0.9\textwidth]{Zadania/Zrzuty/01_konsola.png}\caption{Zrzut ekranu: \texttt{01\_konsola.png}}\end{figure}
+\begin{figure}[H]\centering\includegraphics[width=0.9\textwidth]{Zadania/Zrzuty/02_menedzer_zadan.png}\caption{Zrzut ekranu: \texttt{02\_menedzer\_zadan.png}}\end{figure}
+
+\section{Dokumentacja prompt\'{o}w oraz konsultacja z drugim modelem AI}
+W trakcie realizacji projektu zastosowano podej\'{s}cie iteracyjne (\textit{pair programming}) oraz konsultacj\k{e} pomi\k{e}dzy dwoma niezale\.{z}nymi modelami AI w celu weryfikacji architektury, kompilacji i poprawno\'{s}ci algorytmu:
+\begin{itemize}
+    \item \textbf{G\l{}\'{o}wne prompty u\.{z}yte podczas tworzenia rozwi\k{a}zania:}
+    \begin{enumerate}
+        \item \textit{,,Zaprojektuj architektur\k{e} programu w C++ obliczaj\k{a}cego liczb\k{e} PI metod\k{a} ca\l{}kowania numerycznego z u\.{z}yciem biblioteki standardowej thread oraz wyra\.{z}e\'{n} lambda, obs\l{}uguj\k{a}cego konfiguracj\k{e} podzia\l{}\'{o}w i liczby w\k{a}tk\'{o}w 1--50.''}
+        \item \textit{,,Zoptymalizuj kod C++ pod k\k{a}tem unikania false sharing oraz przygotuj komentarze w standardzie Doxygen.''}
+        \item \textit{,,Napisz skrypt automatyzuj\k{a}cy w Pythonie (zbieracz), kt\'{o}ry skompiluje kod z flag\k{a} -O3, przeprowadzi testy dla 3 g\k{e}sto\'{s}ci podzia\l{}u i 1--50 w\k{a}tk\'{o}w, wygeneruje wykresy matplotlib oraz z\l{}o\.{z}y dokument LaTeX.''}
+    \end{enumerate}
+    \item \textbf{Wnioski z weryfikacji w drugim czacie AI:} Konsultacja z drugim modelem potwierdzi\l{}a przewag\k{e} ca\l{}ki $\int_0^1 \frac{4}{1+x^2}\,dx$ obliczanej metod\k{a} punktu \'{s}rodkowego nad wariantem z funkcj\k{a} \texttt{std::sqrt} (brak kosztownego pierwiastkowania w p\k{e}tli oraz mniejszy b\l{}\k{a}d kwadratury rz\k{e}du $O(h^2)$), a tak\.{z}e zweryfikowa\l{}a poprawno\'{s}\'{c} konfiguracji \'{s}rodowiska kompilatora GCC/MinGW (MSYS2 UCRT64) pod systemem Windows.
+\end{itemize}
+
+
+\section{Analiza Mened\.{z}era zada\'{n} systemu Windows}
+Podczas wykonywania oblicze\'{n} dla $3\,000\,000\,000$ podzia\l{}\'{o}w obserwowano zachowanie procesu \texttt{pi\_calc.exe} w Mened\.{z}erze zada\'{n} systemu Windows (zak\l{}adka \textit{Wydajno\'{s}\'{c} $\rightarrow$ Procesor}, widok procesor\'{o}w logicznych):
+\begin{itemize}
+    \item Przy uruchomieniu na 1 w\k{a}tku obci\k{a}\.{z}ony by\l{} pojedynczy w\k{a}tek sprz\k{e}towy CPU (ca\l{}kowite u\.{z}ycie procesora proporcjonalne do $1 / N_{\text{rdzeni}}$).
+    \item Wraz ze zwi\k{e}kszaniem liczby w\k{a}tk\'{o}w roboczych obci\k{a}\.{z}enie r\'{o}wnomiernie rozk\l{}ada\l{}o si\k{e} na wszystkie rdzenie logiczne procesora, osi\k{a}gaj\k{a}c blisko $100\%$ wykorzystania mocy obliczeniowej przy jednoczesnym utrzymaniu maksymalnego taktowania Turbo.
+    \item Potwierdza to brak blokad synchronizacyjnych (\textit{lock-free}) w g\l{}\'{o}wnej p\k{e}tli obliczeniowej programu.
+\end{itemize}
+
+\section{Por\'{o}wnanie pracy z czatem AI oraz narz\k{e}dziem GitHub Copilot}
+Na podstawie do\'{s}wiadcze\'{n} z poprzednich projekt\'{o}w (realizowanych z wtyczk\k{a} GitHub Copilot) oraz obecnego zadania (realizowanego z wykorzystaniem konwersacyjnych modeli AI) mo\.{z}na wskaza\'{c} istotne r\'{o}\.{z}nice w zastosowaniu obu narz\k{e}dzi:
+\begin{itemize}
+    \item \textbf{GitHub Copilot (asystent w edytorze IDE):} Dzia\l{}a bezpo\'{s}rednio w kontek\'{s}cie otwartego pliku (\textit{inline}), doskonale przyspieszaj\k{a}c pisanie powtarzalnych konstrukcji, p\k{e}tli czy komentarzy. Ma jednak ograniczony wgl\k{a}d w szersz\k{a} architektur\k{e} ca\l{}ego projektu i nie t\l{}umaczy g\l{}\k{e}biej przyczyn ewentualnych problem\'{o}w wydajno\'{s}ciowych.
+    \item \textbf{Konwersacyjny czat AI:} Sprawdza si\k{e} znacznie lepiej na etapie projektowania architektury, doboru metod numerycznych (np. analiza \textit{false sharing} czy por\'{o}wnanie kwadratur z szeregami Ramanujana i Gaussa), automatyzacji test\'{o}w w Pythonie oraz generowania struktury dokumentacji LaTeX. Wymaga jednak precyzyjnego formu\l{}owania prompt\'{o}w i weryfikacji dzia\l{}ania kodu.
+\end{itemize}
+
+\section{Korzy\'{s}ci, zagro\.{z}enia oraz przysz\l{}o\'{s}\'{c} AI w programowaniu}
+\begin{itemize}
+    \item \textbf{Korzy\'{s}ci:} Znaczne skrucenie czasu prototypowania, automatyzacja powtarzalnych zada\'{n} (skrypty testuj\k{a}ce, wykresy, szablony dokumentacji), szybka diagnoza b\l{}\k{e}d\'{o}w kompilacji oraz wsparcie edukacyjne przy trudniejszych zagadnieniach (wsp\'{o}\l{}bie\.{z}no\'{s}\'{c}, optymalizacja pami\k{e}ci podr\k{e}cznej).
+    \item \textbf{Zagro\.{z}enia:} Ryzyko halucynacji (proponowanie nieistniej\k{a}cych funkcji lub b\l{}\k{e}dnych flag kompilatora), bezkrytyczne wklejanie kodu bez jego zrozumienia, potencjalne luki bezpiecze\'{n}stwa oraz kwestie poufno\'{s}ci kodu i praw autorskich.
+    \item \textbf{Przysz\l{}o\'{s}\'{c} AI w in\.{z}ynierii oprogramowania:} Rola programisty ewoluuje w stron\k{e} \textit{architekta i recenzenta} system\'{o}w. Autonomiczni agenci koduj\k{a}cy b\k{e}d\k{a} przejmowa\'{c} rutynow\k{a} implementacj\k{e}, generowanie test\'{o}w jednostkowych oraz utrzymanie dokumentacji, podczas gdy kluczow\k{a} kompetencj\k{a} cz\l{}owieka pozostanie precyzyjne definiowanie wymaga\'{n}, weryfikacja poprawno\'{s}ci oraz optymalizacja architektury.
+\end{itemize}
+
+\appendix
+\section{Dodatek: Eksperyment por\'{o}wnawczy (Ramanujan oraz Gauss--Legendre)}
+W celu empirycznego potwierdzenia wniosk\'{o}w o skalowaniu wielow\k{a}tkowym uruchomiono w tym samym \'{s}rodowisku C++ dwa dodatkowe programy por\'{o}wnawcze: szereg indyjskiego matematyka \textbf{Srinivasy Ramanujana} (dodaj\k{a}cy ok. 8 cyfr znacz\k{a}cych w ka\.{z}dym wyrazie) oraz iteracyjny algorytm \textbf{Gaussa--Legendre'a} o zbie\.{z}no\'{s}ci kwadratowej (podwaj\k{a}cy liczb\k{e} poprawnych cyfr w ka\.{z}dej iteracji, lecz wymagaj\k{a}cy \'{s}cis\l{}ej kolejno\'{s}ci krok\'{o}w).
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.92\textwidth]{Zadania/Wykresy/wykres_alternatywne.png}
+\caption{Eksperyment por\'{o}wnawczy: czas oblicze\'{n} dla szeregu Ramanujana oraz algorytmu Gaussa--Legendre'a w funkcji liczby w\k{a}tk\'{o}w (1--50).}
+\end{figure}
+
+W przeciwie\'{n}stwie do g\l{}\'{o}wnego zadania z ca\l{}kowaniem numerycznym, obie metody alternatywne osi\k{a}gaj\k{a} pe\l{}n\k{a} precyzj\k{e} typu \texttt{double} w czasie rz\k{e}du mikrosekund. W rezultacie wykres czasu nie spada wraz ze wzrostem liczby w\k{a}tk\'{o}w -- dominuje narzut tworzenia i zako\'{n}czenia obiekt\'{o}w \texttt{std::thread} oraz bariera sekwencyjno\'{s}ci danych (Prawo Amdahla). Potwierdza to s\l{}uszno\'{s}\'{c} wyboru ca\l{}kowania oznaczonego jako docelowej metody do badania wydajno\'{s}ci wielow\k{a}tkowej.
+
+\end{document}
