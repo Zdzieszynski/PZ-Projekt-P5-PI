@@ -1,14 +1,14 @@
 [0] Config.pm:328> INFO - This is Biber 2.21
 [0] Config.pm:331> INFO - Logfile is 'PZ_L2_Zdzieszynski_Krzysztof_05.blg'
-[145] biber-MSWIN64:342> INFO - === 
-[179] Biber.pm:421> INFO - Reading 'PZ_L2_Zdzieszynski_Krzysztof_05.bcf'
-[295] Biber.pm:1002> INFO - Found 2 citekeys in bib section 0
-[326] Biber.pm:4487> INFO - Processing section 0
-[340] Biber.pm:4678> INFO - Looking for bibtex file 'bibliografia.bib' for section 0
-[389] bibtex.pm:1713> INFO - LaTeX decoding ...
-[399] bibtex.pm:1519> INFO - Found BibTeX data source 'bibliografia.bib'
-[453] UCollate.pm:68> INFO - Overriding locale 'pl-PL' defaults 'normalization = NFD' with 'normalization = prenormalized'
-[453] UCollate.pm:68> INFO - Overriding locale 'pl-PL' defaults 'variable = shifted' with 'variable = non-ignorable'
-[453] Biber.pm:4307> INFO - Sorting list 'nty/global//global/global/global' of type 'entry' with template 'nty' and locale 'pl-PL'
-[456] bbl.pm:676> INFO - Writing 'PZ_L2_Zdzieszynski_Krzysztof_05.bbl' with encoding 'UTF-8'
-[457] bbl.pm:779> INFO - Output to PZ_L2_Zdzieszynski_Krzysztof_05.bbl
+[116] biber-MSWIN64:342> INFO - === 
+[150] Biber.pm:421> INFO - Reading 'PZ_L2_Zdzieszynski_Krzysztof_05.bcf'
+[263] Biber.pm:1002> INFO - Found 2 citekeys in bib section 0
+[279] Biber.pm:4487> INFO - Processing section 0
+[291] Biber.pm:4678> INFO - Looking for bibtex file 'bibliografia.bib' for section 0
+[332] bibtex.pm:1713> INFO - LaTeX decoding ...
+[343] bibtex.pm:1519> INFO - Found BibTeX data source 'bibliografia.bib'
+[402] UCollate.pm:68> INFO - Overriding locale 'pl-PL' defaults 'variable = shifted' with 'variable = non-ignorable'
+[402] UCollate.pm:68> INFO - Overriding locale 'pl-PL' defaults 'normalization = NFD' with 'normalization = prenormalized'
+[402] Biber.pm:4307> INFO - Sorting list 'nty/global//global/global/global' of type 'entry' with template 'nty' and locale 'pl-PL'
+[406] bbl.pm:676> INFO - Writing 'PZ_L2_Zdzieszynski_Krzysztof_05.bbl' with encoding 'UTF-8'
+[409] bbl.pm:779> INFO - Output to PZ_L2_Zdzieszynski_Krzysztof_05.bbl

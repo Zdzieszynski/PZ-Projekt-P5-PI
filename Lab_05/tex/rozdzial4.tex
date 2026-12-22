@@ -4,7 +4,7 @@
 \subsection{Kod \'{z}r\'{o}d\l{}owy programu C++}
 Na listingu \ref{lst:maincpp} przedstawiono g\l{}\'{o}wny modu\l{} obliczeniowy w j\k{e}zyku C++ wykorzystuj\k{a}cy bibliotek\k{e} \texttt{<thread>} oraz wyra\.{z}enie lambda.
 
-\lstinputlisting[caption={G\l{}\'{o}wny kod \'{z}r\'{o}d\l{}owy programu obliczaj\k{a}cego liczb\k{e} $\pi$ (\texttt{main.cpp}).}, label={lst:maincpp}]{Zadania/src/main.cpp}
+\lstinputlisting[caption={G\l{}\'{o}wny kod \'{z}r\'{o}d\l{}owy programu obliczaj\k{a}cego liczb\k{e} $\pi$ (\texttt{main.cpp}).}, label={lst:maincpp}]{kod/main.cpp}
 
 \subsection{Zestawienie tabelaryczne pomiar\'{o}w}
 Program skompilowano kompilatorem GCC (\texttt{g++ -O3 -std=c++17 -pthread}) i uruchomiono za pomoc\k{a} skryptu \texttt{zbieracz\_pz.py} dla 3 g\k{e}sto\'{s}ci podzia\l{}u oraz od 1 do 50 w\k{a}tk\'{o}w. Wybrane wyniki zaprezentowano w tabeli \ref{tab:wyniki}.
@@ -47,21 +47,21 @@ Na rysunku \ref{fig:zbiorczy} przedstawiono zbiorcze zestawienie czasu wykonania
 
 \begin{figure}[H]
 \centering
-\includegraphics[width=0.95\textwidth]{Zadania/Wykresy/wykres_zbiorczy.png}
+\includegraphics[width=0.95\textwidth]{rys/wykres_zbiorczy.png}
 \caption{Zale\.{z}no\'{s}\'{c} czasu oblicze\'{n} liczby $\pi$ od liczby w\k{a}tk\'{o}w dla trzech g\k{e}sto\'{s}ci podzia\l{}u.}
 \label{fig:zbiorczy}
 \end{figure}
 
 \begin{figure}[H]
 \centering
-\includegraphics[width=0.95\textwidth]{Zadania/Wykresy/wykres_3mld.png}
+\includegraphics[width=0.95\textwidth]{rys/wykres_3mld.png}
 \caption{Czas oblicze\'{n} dla \,000\,000\,000$ podzia\l{}\'{o}w w funkcji liczby w\k{a}tk\'{o}w.}
 \label{fig:3mld}
 \end{figure}
 
 \begin{figure}[H]
 \centering
-\includegraphics[width=0.95\textwidth]{Zadania/Wykresy/wykres_speedup.png}
+\includegraphics[width=0.95\textwidth]{rys/wykres_speedup.png}
 \caption{Wykres przyspieszenia (\textit{Speedup} 02_menedzer_zadan.png(p) = T(1)/T(p)$) na tle idealnego skalowania liniowego.}
 \label{fig:speedup}
 \end{figure}
@@ -79,12 +79,12 @@ Podczas test\'{o}w obci\k{a}\.{z}eniowych dla \,000\,000\,000$ podzia\l{}\'{o}w 
 
 \begin{figure}[H]
 \centering
-\includegraphics[width=0.9\textwidth]{Zadania/Zrzuty/01_konsola.png}
+\includegraphics[width=0.9\textwidth]{rys/01_konsola.png}
 \caption{Zrzut ekranu: \texttt{01\_konsola.png}}
 \end{figure}
 \begin{figure}[H]
 \centering
-\includegraphics[width=0.9\textwidth]{Zadania/Zrzuty/02_menedzer_zadan.png}
+\includegraphics[width=0.9\textwidth]{rys/02_menedzer_zadan.png}
 \caption{Zrzut ekranu: \texttt{02\_menedzer\_zadan.png}}
 \end{figure}
 
@@ -93,7 +93,7 @@ W celu empirycznego potwierdzenia wp\l{}ywu narzutu w\k{a}tkowania uruchomiono d
 
 \begin{figure}[H]
 \centering
-\includegraphics[width=0.92\textwidth]{Zadania/Wykresy/wykres_alternatywne.png}
+\includegraphics[width=0.92\textwidth]{rys/wykres_alternatywne.png}
 \caption{Eksperyment por\'{o}wnawczy: czas oblicze\'{n} dla szeregu Ramanujana oraz algorytmu Gaussa--Legendre'a (1--50 w\k{a}tk\'{o}w).}
 \label{fig:alt}
 \end{figure}

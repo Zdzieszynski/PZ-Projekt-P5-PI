@@ -1,0 +1,48 @@
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{strona_tytulowa}[2024/10/06 Szablon strony tytulowej ANS Nowy Sacz]
+
+\newcommand{\@uczelnia}{}
+\newcommand{\uczelnia}[1]{\renewcommand{\@uczelnia}{#1}}
+\newcommand{\@instytut}{}
+\newcommand{\instytut}[1]{\renewcommand{\@instytut}{#1}}
+\newcommand{\@kierunek}{}
+\newcommand{\kierunek}[1]{\renewcommand{\@kierunek}{#1}}
+\newcommand{\@praca}{}
+\newcommand{\praca}[1]{\renewcommand{\@praca}{#1}}
+\newcommand{\@przedmiot}{}
+\newcommand{\przedmiot}[1]{\renewcommand{\@przedmiot}{#1}}
+\newcommand{\@prowadzacy}{}
+\newcommand{\prowadzacy}[1]{\renewcommand{\@prowadzacy}{#1}}
+\newcommand{\@rok}{}
+\newcommand{\rok}[1]{\renewcommand{\@rok}{#1}}
+\newcommand{\@authorI}{}
+\newcommand{\authorI}[1]{\renewcommand{\@authorI}{#1}}
+\newcommand{\@authorII}{}
+\newcommand{\authorII}[1]{\renewcommand{\@authorII}{#1}}
+
+\newcommand{\stronatytulowa}{
+    \begin{titlepage}
+        \centering
+        \IfFileExists{rys/ans.png}{\includegraphics[width=0.55\textwidth]{rys/ans.png}\\[1em]}{}
+        {\Large\bfseries\sffamily \@uczelnia \par}
+        \vspace{0.5cm}
+        {\large\sffamily \@instytut \\ \@kierunek \par}
+        \vspace{1.5cm}
+        \rule{\textwidth}{1.5pt}\\[0.6em]
+        {\large\bfseries\sffamily \@praca \par}
+        {\normalsize\sffamily Przedmiot: \@przedmiot \par}
+        \vspace{0.8cm}
+        {\LARGE\bfseries\sffamily \@title \par}
+        \rule{\textwidth}{1.5pt}\\[1.5cm]
+        \begin{flushright}
+            \large\sffamily
+            \textbf{Autor:} \@author \\
+            \ifx\@authorI\empty\else \@authorI \\ \fi
+            \ifx\@authorII\empty\else \@authorII \\ \fi
+            \vspace{0.5cm}
+            \textbf{Prowadz\k{a}cy:} \@prowadzacy
+        \end{flushright}
+        \vfill
+        {\large\sffamily Nowy S\k{a}cz, \@rok \par}
+    \end{titlepage}
+}
