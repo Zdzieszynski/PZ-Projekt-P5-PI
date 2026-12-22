@@ -2,13 +2,31 @@
 \section{Projektowanie i organizacja rozwi\k{a}zania}
 Projekt zosta\l{} podzielony na warstw\k{e} obliczeniow\k{a} w j\k{e}zyku C++ oraz warstw\k{e} automatyzacji test\'{o}w i wizualizacji w j\k{e}zyku Python.
 
-\subsection{Struktura plik\'{o}w projektu}
+\subsection{\'{S}rodowisko sprz\k{e}towe i programistyczne}
+Wszystkie pomiary wydajno\'{s}ciowe przeprowadzono na platformie testowej o parametrach zestawionych w tabeli \ref{tab:sprzet}.
+
+\begin{table}[H]
+\centering
+\caption{Specyfikacja \'{s}rodowiska sprz\k{e}towego i programistycznego u\.{z}ytego w badaniach.}
+\label{tab:sprzet}
+\begin{tabular}{ll}
+\toprule
+\textbf{Parametr} & \textbf{Warto\'{s}\'{c}} \\
+\midrule
+Procesor (CPU) & AMD Ryzen 5 PRO 7530U with Radeon Graphics \\
+Rdzenie fizyczne / w\k{a}tki logiczne & 6 rdzeni / 12 w\k{a}tk\'{o}w \\
+Pami\k{e}\'{c} operacyjna RAM & 31.3 GB \\
+System operacyjny & Microsoft Windows 11 \\
+Kompilator C++ & GCC (\texttt{g++ -O3 -std=c++17 -pthread}) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Struktura plik\'{o}w projektu i repozytorium}
 \begin{itemize}
     \item \texttt{Zadania/src/main.cpp} -- g\l{}\'{o}wny program C++ obliczaj\k{a}cy liczb\k{e} $\pi$ wielow\k{a}tkowo z u\.{z}yciem \texttt{std::thread} i wyra\.{z}e\'{n} lambda, opatrzony komentarzami Doxygen.
     \item \texttt{Zadania/src/ramanujan\_bench.cpp} oraz \texttt{gauss\_bench.cpp} -- dodatkowe programy por\'{o}wnawcze dla szeregu Ramanujana i algorytmu Gaussa--Legendre'a.
-    \item \texttt{zbieracz\_pz.py} -- skrypt automatyzuj\k{a}cy kompilacj\k{e} (\texttt{g++ -O3}), wykonuj\k{a}cy 150 pomiar\'{o}w (3 $\times$ 50) oraz generuj\k{a}cy wykresy i dane CSV.
-    \item \texttt{Zadania/Doxyfile} -- plik konfiguracyjny generatora dokumentacji technicznej Doxygen (wyeksportowanej do formatu PDF).
+    \item \texttt{zbieracz\_pz.py} -- skrypt automatyzuj\k{a}cy kompilacj\k{e}, wykonuj\k{a}cy 150 pomiar\'{o}w (3 $\times$ 50) oraz generuj\k{a}cy wykresy i dane CSV.
+    \item \texttt{Zadania/Doxyfile} -- konfiguracja dokumentacji Doxygen (wyeksportowanej do PDF).
 \end{itemize}
-
-\subsection{Kontrola wersji i dokumentacja Doxygen}
-Kod \'{z}r\'{o}d\l{}owy projektu zarz\k{a}dzany jest za pomoc\k{a} systemu kontroli wersji Git i opublikowany w publicznym repozytorium GitHub pod adresem: \url{https://github.com/Zdzieszynski/PZ-Projekt-P5-PI}. Dokumentacja interfejsu funkcji zosta\l{}a wygenerowana automatycznie przy u\.{z}yciu narz\k{e}dzia Doxygen do osobnego pliku PDF.
+Kod \'{z}r\'{o}d\l{}owy opublikowano w repozytorium GitHub: \url{https://github.com}.

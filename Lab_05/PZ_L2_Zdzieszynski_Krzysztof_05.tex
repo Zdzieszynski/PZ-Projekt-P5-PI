@@ -17,7 +17,6 @@
 \usepackage[hidelinks]{hyperref}
 
 \lstset{
-    language=C++,
     basicstyle=\ttfamily\footnotesize,
     keywordstyle=\color{blue}\bfseries,
     commentstyle=\color{gray}\itshape,
@@ -27,7 +26,16 @@
     stepnumber=1,
     frame=single,
     breaklines=true,
-    captionpos=b
+    captionpos=b,
+    literate={ą}{{\k{a}}}1 {ć}{{\'{c}}}1 {ę}{{\k{e}}}1 {ł}{{\l{}}}1 {ń}{{\'{n}}}1 {ó}{{\'{o}}}1 {ś}{{\'{s}}}1 {ź}{{\'{z}}}1 {ż}{{\.{z}}}1
+             {Ą}{{\k{A}}}1 {Ć}{{\'{C}}}1 {Ę}{{\k{E}}}1 {Ł}{{\L{}}}1 {Ń}{{\'{N}}}1 {Ó}{{\'{O}}}1 {Ś}{{\'{S}}}1 {Ź}{{\'{Z}}}1 {Ż}{{\.{Z}}}1
+}
+
+\addto\captionspolish{
+    \renewcommand{\figurename}{Rys.}
+    \renewcommand{\tablename}{Tab.}
+    \renewcommand{\listtablename}{Spis tabel}
+    \renewcommand{\lstlistlistingname}{Spis listing\'{o}w}
 }
 
 \pagestyle{fancy}
@@ -37,8 +45,6 @@
 \fancyfoot[CE,CO]{\thepage}
 
 \begin{document}
-    \renewcommand{\figurename}{Rys.}
-    \renewcommand{\tablename}{Tab.}
     \thispagestyle{empty}
 
     \begin{center}
@@ -59,7 +65,7 @@
             \textbf{Prowadz\k{a}cy:} & mgr in\.{z}. Dawid Kotlarski \\
             \textbf{Autor:} & Krzysztof Zdzieszy\'{n}ski \\
             \textbf{Grupa / Semestr:} & Grupa L2, Semestr zimowy 2026/2027 \\
-            \textbf{Repozytorium GitHub:} & \url{https://github.com/Zdzieszynski/PZ-Projekt-P5-PI} \\
+            \textbf{Repozytorium GitHub:} & \url{https://github.com} \\
             \bottomrule
         \end{tabular}
     \end{table}
@@ -85,18 +91,17 @@
     \printbibliography
 
     \newpage
-    \clearpage
     \listoffigures
     \addcontentsline{toc}{section}{Spis rysunk\'{o}w}
     \thispagestyle{fancy}
 
     \newpage
-    \def\listtablename{Spis tabel}
-    \addcontentsline{toc}{section}{Spis tabel}\listoftables
+    \listoftables
+    \addcontentsline{toc}{section}{Spis tabel}
     \thispagestyle{fancy}
 
     \newpage
-    \renewcommand\lstlistlistingname{Spis listing\'{o}w}
-    \addcontentsline{toc}{section}{Spis listing\'{o}w}\lstlistoflistings
+    \lstlistoflistings
+    \addcontentsline{toc}{section}{Spis listing\'{o}w}
     \thispagestyle{fancy}
 \end{document}
