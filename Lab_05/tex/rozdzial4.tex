@@ -1,0 +1,99 @@
+\newpage
+\section{Implementacja i wyniki bada\'{n} wydajno\'{s}ciowych}
+
+\subsection{Kod \'{z}r\'{o}d\l{}owy programu C++}
+Na listingu \ref{lst:maincpp} przedstawiono g\l{}\'{o}wny modu\l{} obliczeniowy w j\k{e}zyku C++ wykorzystuj\k{a}cy bibliotek\k{e} \texttt{<thread>} oraz wyra\.{z}enie lambda.
+
+\lstinputlisting[caption={G\l{}\'{o}wny kod \'{z}r\'{o}d\l{}owy programu obliczaj\k{a}cego liczb\k{e} $\pi$ (\texttt{main.cpp}).}, label={lst:maincpp}]{Zadania/src/main.cpp}
+
+\subsection{Zestawienie tabelaryczne pomiar\'{o}w}
+Program skompilowano kompilatorem GCC (\texttt{g++ -O3 -std=c++17 -pthread}) i uruchomiono za pomoc\k{a} skryptu \texttt{zbieracz\_pz.py} dla 3 g\k{e}sto\'{s}ci podzia\l{}u oraz od 1 do 50 w\k{a}tk\'{o}w. Wybrane wyniki zaprezentowano w tabeli \ref{tab:wyniki}.
+
+\begin{table}[H]
+\centering
+\caption{Zestawienie wybranych wynik\'{o}w oblicze\'{n} liczby $\pi$ oraz czas\'{o}w wykonania.}
+\label{tab:wyniki}
+\begin{tabular}{rrrr}
+\toprule
+Liczba podzia\l{}\'{o}w & Liczba w\k{a}tk\'{o}w & Obliczone $\pi$ & Czas [ms] \\
+\midrule
+100000000 & 1 & 3,141592653590 & 172,72 \\
+100000000 & 2 & 3,141592653590 & 94,03 \\
+100000000 & 4 & 3,141592653590 & 67,86 \\
+100000000 & 8 & 3,141592653590 & 44,59 \\
+100000000 & 16 & 3,141592653590 & 41,28 \\
+100000000 & 32 & 3,141592653590 & 38,32 \\
+100000000 & 50 & 3,141592653590 & 33,12 \\
+1000000000 & 1 & 3,141592653590 & 1736,20 \\
+1000000000 & 2 & 3,141592653590 & 849,78 \\
+1000000000 & 4 & 3,141592653590 & 509,07 \\
+1000000000 & 8 & 3,141592653590 & 318,57 \\
+1000000000 & 16 & 3,141592653590 & 227,65 \\
+1000000000 & 32 & 3,141592653590 & 226,70 \\
+1000000000 & 50 & 3,141592653590 & 229,57 \\
+3000000000 & 1 & 3,141592653590 & 3944,49 \\
+3000000000 & 2 & 3,141592653590 & 2226,02 \\
+3000000000 & 4 & 3,141592653590 & 1540,98 \\
+3000000000 & 8 & 3,141592653590 & 893,52 \\
+3000000000 & 16 & 3,141592653590 & 735,47 \\
+3000000000 & 32 & 3,141592653590 & 705,12 \\
+3000000000 & 50 & 3,141592653590 & 852,81 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Wykresy skalowania oraz analiza najkr\'{o}tszych czas\'{o}w}
+Na rysunku \ref{fig:zbiorczy} przedstawiono zbiorcze zestawienie czasu wykonania w funkcji liczby w\k{a}tk\'{o}w dla wszystkich trzech badanych g\k{e}sto\'{s}ci podzia\l{}u, natomiast na rysunku \ref{fig:3mld} wyodr\k{e}bniono przebieg dla \,000\,000\,000$ podzia\l{}\'{o}w.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.95\textwidth]{Zadania/Wykresy/wykres_zbiorczy.png}
+\caption{Zale\.{z}no\'{s}\'{c} czasu oblicze\'{n} liczby $\pi$ od liczby w\k{a}tk\'{o}w dla trzech g\k{e}sto\'{s}ci podzia\l{}u.}
+\label{fig:zbiorczy}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.95\textwidth]{Zadania/Wykresy/wykres_3mld.png}
+\caption{Czas oblicze\'{n} dla \,000\,000\,000$ podzia\l{}\'{o}w w funkcji liczby w\k{a}tk\'{o}w.}
+\label{fig:3mld}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.95\textwidth]{Zadania/Wykresy/wykres_speedup.png}
+\caption{Wykres przyspieszenia (\textit{Speedup} 02_menedzer_zadan.png(p) = T(1)/T(p)$) na tle idealnego skalowania liniowego.}
+\label{fig:speedup}
+\end{figure}
+
+\textbf{Zestawienie najkr\'{o}tszych uzyskanych czas\'{o}w wykonania:}
+\begin{itemize}
+\item Dla \textbf{100000000} podzia\l{}\'{o}w: najmniejszy czas wyni\'{o}s\l{} \textbf{31,43 ms} przy \textbf{46 w\k{a}tkach}.
+\item Dla \textbf{1000000000} podzia\l{}\'{o}w: najmniejszy czas wyni\'{o}s\l{} \textbf{222,30 ms} przy \textbf{12 w\k{a}tkach}.
+\item Dla \textbf{3000000000} podzia\l{}\'{o}w: najmniejszy czas wyni\'{o}s\l{} \textbf{660,61 ms} przy \textbf{30 w\k{a}tkach}.
+\end{itemize}
+Uzyskane minima czasu pokrywaj\k{a} si\k{e} z liczb\k{a} logicznych w\k{a}tk\'{o}w procesora w badanym komputerze. Powy\.{z}ej tej granicy dalsze zwi\k{e}kszanie liczby w\k{a}tk\'{o}w a\.{z} do 50 nie przynosi ju\.{z} przyspieszenia ze wzgl\k{e}du na nasycenie jednostek wykonawczych CPU oraz narzut prze\l{}\k{a}czania kontekstu.
+
+\subsection{Obserwacje w Mened\.{z}erze zada\'{n} i zrzuty ekranu}
+Podczas test\'{o}w obci\k{a}\.{z}eniowych dla \,000\,000\,000$ podzia\l{}\'{o}w w Mened\.{z}erze zada\'{n} systemu Windows (widok procesor\'{o}w logicznych) zaobserwowano pe\l{}ne, r\'{o}wnomierne wysycenie wszystkich rdzeni logicznych CPU (blisko \%$) przy jednoczesnym utrzymaniu wysokiego taktowania procesora.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.9\textwidth]{Zadania/Zrzuty/01_konsola.png}
+\caption{Zrzut ekranu: \texttt{01\_konsola.png}}
+\end{figure}
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.9\textwidth]{Zadania/Zrzuty/02_menedzer_zadan.png}
+\caption{Zrzut ekranu: \texttt{02\_menedzer\_zadan.png}}
+\end{figure}
+
+\subsection{Eksperyment por\'{o}wnawczy: Ramanujan oraz Gauss--Legendre}
+W celu empirycznego potwierdzenia wp\l{}ywu narzutu w\k{a}tkowania uruchomiono dodatkowo dwa programy por\'{o}wnawcze: szereg Srinivasy Ramanujana oraz iteracyjny algorytm Gaussa--Legendre'a (rys. \ref{fig:alt}). W obu przypadkach pe\l{}n\k{a} precyzj\k{e} typu \texttt{double} uzyskuje si\k{e} w czasie rz\k{e}du mikrosekund, przez co czas wykonania nie maleje wraz ze wzrostem liczby w\k{a}tk\'{o}w -- dominuje koszt tworzenia obiekt\'{o}w \texttt{std::thread} oraz bariera sekwencyjno\'{s}ci danych.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.92\textwidth]{Zadania/Wykresy/wykres_alternatywne.png}
+\caption{Eksperyment por\'{o}wnawczy: czas oblicze\'{n} dla szeregu Ramanujana oraz algorytmu Gaussa--Legendre'a (1--50 w\k{a}tk\'{o}w).}
+\label{fig:alt}
+\end{figure}

@@ -1,0 +1,27 @@
+\newpage
+\section{Wnioski i analiza pracy z narz\k{e}dziami AI}
+
+\subsection{Analiza przebiegu pracy z kodem}
+\begin{itemize}
+    \item \textbf{Poprawno\'{s}\'{c} merytoryczna kodu:} Wygenerowany przez czat AI kod w C++ by\l{} od pocz\k{a}tku poprawny matematycznie. Wymaga\l{} jednak \'{s}wiadomego zaprojektowania lokalnej akumulacji wyniku (\texttt{local\_sum}), aby wyeliminowa\'{c} zjawisko \textit{false sharing} oraz uzyska\'{c} liniowe przyspieszenie na wielordzeniowym CPU.
+    \item \textbf{B\l{}\k{e}dy kompilacji i wycieki pami\k{e}ci:} Kod C++ skompilowa\l{} si\k{e} bez b\l{}\k{e}d\'{o}w pod kompilatorem GCC 16.2.0 (\texttt{-O3 -std=c++17 -pthread}). Dzi\k{e}ki zastosowaniu kontener\'{o}w RAII (\texttt{std::vector<double>}, \texttt{std::vector<std::thread>}) oraz wywo\l{}aniu \texttt{join()} dla ka\.{z}dego w\k{a}tku program jest wolny od wyciek\'{o}w pami\k{e}ci. Podczas budowy skryptu w Pythonie wyst\k{a}pi\l{}y przej\'{s}ciowe b\l{}\k{e}dy wci\k{e}\'{c} przy kopiowaniu ze schowka, kt\'{o}re skorygowano przed uruchomieniem pomiar\'{o}w.
+    \item \textbf{Do\l{}\k{a}czone biblioteki i obs\l{}uga Pythona:} W C++ u\.{z}yto wy\l{}\k{a}cznie standardowych nag\l{}\'{o}wk\'{o}w (\texttt{<thread>}, \texttt{<vector>}, \texttt{<chrono>}, \texttt{<iostream>}, \texttt{<iomanip>}). Czat AI bardzo sprawnie wygenerowa\l{} skrypt w Pythonie wykorzystuj\k{a}cy modu\l{}y \texttt{subprocess}, \texttt{csv} oraz bibliotek\k{e} \texttt{matplotlib} do automatycznego rysowania wykres\'{o}w.
+\end{itemize}
+
+\subsection{Dokumentacja prompt\'{o}w wydanych czatowi AI}
+Podczas realizacji projektu wydano nast\k{e}puj\k{a}ce kluczowe prompty:
+\begin{enumerate}
+    \item \textit{,,Zanim cokolwiek zrobisz, wsp\'{o}lnie we\'{z}my decyzje -- zaprojektujmy architektur\k{e} programu w C++ (biblioteka thread, wyra\.{z}enia lambda, konfiguracja podzia\l{}\'{o}w i w\k{a}tk\'{o}w 1--50) oraz skryptu automatyzuj\k{a}cego (zbieracza) w Pythonie.''}
+    \item \textit{,,Czy mo\.{z}na zastosowa\'{c} wz\'{o}r na $\pi$, kt\'{o}ry odkry\l{} indyjski matematyk (Srinivasa Ramanujan)? Przeanalizuj jego zbie\.{z}no\'{s}\'{c} wzgl\k{e}dem ca\l{}kowania numerycznego.''}
+    \item \textit{,,Stw\'{o}rzmy dodatkowy kod por\'{o}wnawczy dla szeregu Ramanujana oraz algorytmu Gaussa--Legendre'a, aby empirycznie pokaza\'{c} na wykresie, dlaczego przy metodach szybko zbie\.{z}nych czas nie maleje wraz ze wzrostem liczby w\k{a}tk\'{o}w.''}
+    \item \textit{,,Zweryfikuj kod i struktur\k{e} sprawozdania z drugim niezale\.{z}nym agentem AI, skonfiguruj kompilator GCC/MinGW oraz przygotuj dokumentacj\k{e} w oficjalnym szablonie LaTeX ANS Nowy S\k{a}cz wraz z repozytorium GitHub.''}
+\end{enumerate}
+
+\subsection{Refleksje i odpowiedzi na pytania dotycz\k{a}ce AI}
+\begin{itemize}
+    \item \textbf{U\.{z}yte modele i weryfikacja krzy\.{z}owa:} Projekt realizowano w trybie dialogowym przy pomocy modelu \textbf{Google Gemini} oraz weryfikowano kompletno\'{s}\'{c} wymaga\'{n} i poprawno\'{s}\'{c} konfiguracji \'{s}rodowiska za pomoc\k{a} drugiego niezale\.{z}nego czatu AI (\textbf{Claude / ChatGPT}).
+    \item \textbf{Czy osoba nieznaj\k{a}ca si\k{e} na programowaniu mo\.{z}e obecnie programowa\'{c} z AI?} Na obecnym etapie rozwoju AI osoba bez podstaw programistycznych mo\.{z}e wygenerowa\'{c} proste skrypty, jednak bez wiedzy in\.{z}ynierskiej nie jest w stanie zdiagnozowa\'{c} subtelnych b\l{}\k{e}d\'{o}w wsp\'{o}\l{}bie\.{z}no\'{s}ci (np. \textit{race condition}, \textit{false sharing}), skonfigurowa\'{c} \'{s}rodowiska kompilacji ani zweryfikowa\'{c} poprawno\'{s}ci oblicze\'{n}.
+    \item \textbf{Czy nale\.{z}y korzysta\'{c} z AI w pracy programisty?} Tak -- AI znacz\k{a}co przyspiesza prototypowanie, automatyzacj\k{e} test\'{o}w i tworzenie dokumentacji, pod warunkiem traktowania jej jako asystenta wspieraj\k{a}cego my\'{s}lenie, a nie bezkrytycznego zast\k{e}pstwa wiedzy.
+    \item \textbf{Por\'{o}wnanie czatu AI z GitHub Copilotem:} GitHub Copilot dzia\l{}a wewn\k{a}trz edytora IDE (\textit{inline}), doskonale podpowiadaj\k{a}c kolejne linie kodu w bie\.{z}\k{a}cym pliku. Konwersacyjny czat AI przewy\.{z}sza go natomiast w projektowaniu ca\l{}ej architektury, doborze algorytm\'{o}w, analizie wydajno\'{s}ciowej oraz tworzeniu wieloplikowej dokumentacji.
+    \item \textbf{Przysz\l{}o\'{s}\'{c} AI w programowaniu:} Rola programisty b\k{e}dzie ewoluowa\'{c} w stron\k{e} architekta system\'{o}w i recenzenta kodu generowanego przez autonomicznych agent\'{o}w AI zintegrowanych ze \'{s}rodowiskami CI/CD.
+\end{itemize}

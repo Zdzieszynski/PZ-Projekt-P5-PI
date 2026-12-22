@@ -1,0 +1,27 @@
+{
+    "data_testu": "2026-12-15 17:38:11",
+    "liczba_podzialow": 2000000000,
+    "wyniki": [
+        {
+            "watki": 1,
+            "pi": 3.141592653589839,
+            "blad_bezwzgledny": 4.574118861455645e-14,
+            "czas_ms": 3457.019,
+            "speedup": 1.0
+        },
+        {
+            "watki": 4,
+            "pi": 3.141592653589803,
+            "blad_bezwzgledny": 9.769962616701378e-15,
+            "czas_ms": 1331.4,
+            "speedup": 2.597
+        },
+        {
+            "watki": 34,
+            "pi": 3.141592653589813,
+            "blad_bezwzgledny": 1.9984014443252818e-14,
+            "czas_ms": 677.604,
+            "speedup": 5.102
+        }
+    ]
+}

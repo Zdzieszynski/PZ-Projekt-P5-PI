@@ -1,0 +1,22 @@
+\section{Wst\k{e}p i cel projektu}
+Celem projektu jest zaprojektowanie, implementacja oraz analiza wydajno\'{s}ciowa wielow\k{a}tkowego programu w j\k{e}zyku C++ obliczaj\k{a}cego przybli\.{z}on\k{a} warto\'{s}\'{c} liczby $\pi$ metod\k{a} ca\l{}kowania numerycznego. Program wykorzystuje natywn\k{a} bibliotek\k{e} wsp\'{o}\l{}bie\.{z}no\'{s}ci \texttt{<thread>} oraz wyra\.{z}enia lambda standardu C++17 \cite{williams}.
+
+Drugim elementem rozwi\k{a}zania jest skrypt automatyzuj\k{a}cy w j\k{e}zyku Python (\texttt{zbieracz\_pz.py}), kt\'{o}ry przeprowadza seri\k{e} pomiar\'{o}w dla trzech g\k{e}sto\'{s}ci podzia\l{}u ca\l{}ki oraz liczby w\k{a}tk\'{o}w z zakresu $1\text{--}50$, a nast\k{e}pnie generuje zestawienia tabelaryczne oraz wykresy skalowania.
+
+\subsection{Metoda ca\l{}kowania numerycznego (punkt \'{s}rodkowy)}
+Warto\'{s}\'{c} liczby $\pi$ wyznaczana jest poprzez numeryczne obliczenie ca\l{}ki oznaczonej na przedziale $[0, 1]$:
+\[
+\int_0^1 \frac{4}{1+x^2} \, dx = \Big[ 4 \cdot \arctan(x) \Big]_0^1 = 4 \cdot \left(\frac{\pi}{4} - 0\right) = \pi
+\]
+Przedzia\l{} $[0, 1]$ dzielony jest na $N$ podprzedzia\l{}\'{o}w o szeroko\'{s}ci $h = \frac{1}{N}$. W ka\.{z}dym podprzedziale wysoko\'{s}\'{c} prostok\k{a}ta wyznaczana jest w jego punkcie \'{s}rodkowym $x_i = (i + 0.5) \cdot h$ dla $i \in \{0, 1, \dots, N-1\}$:
+\[
+\pi \approx h \cdot \sum_{i=0}^{N-1} \frac{4}{1 + x_i^2}
+\]
+Zastosowanie kwadratury punktu \'{s}rodkowego zapewnia b\l{}\k{a}d przybli\.{z}enia rz\k{e}du $O(h^2)$ oraz eliminuje konieczno\'{s}\'{c} wywo\l{}ywania kosztownej funkcji pierwiastkowania \texttt{std::sqrt} w g\l{}\'{o}wnej p\k{e}tli obliczeniowej \cite{cormen}.
+
+\subsection{Rozwa\.{z}ana metoda alternatywna -- szereg Srinivasy Ramanujana}
+Na etapie projektowania przeanalizowano r\'{o}wnie\.{z} szybko zbie\.{z}ny szereg niesko\'{n}czony indyjskiego matematyka \textbf{Srinivasy Ramanujana}:
+\[
+\frac{1}{\pi} = \frac{2\sqrt{2}}{9801} \sum_{k=0}^{\infty} \frac{(4k)!(1103 + 26390k)}{(k!)^4 396^{4k}}
+\]
+Ka\.{z}dy kolejny wyraz szeregu dodaje oko\l{}o 8 poprawnych cyfr dziesi\k{e}tnych liczby $\pi$, co oznacza osi\k{a}gni\k{e}cie pe\l{}nej precyzji typu \texttt{double} ju\.{z} po 2--3 iteracjach. Z tego powodu metoda ta nie nadaje si\k{e} jako g\l{}\'{o}wny algorytm do badania skalowania na $1\text{--}50$ w\k{a}tkach (mikrosekundowy czas oblicze\'{n}), jednak zosta\l{}a zaimplementowana w dodatku jako eksperyment por\'{o}wnawczy.

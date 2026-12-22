@@ -1,0 +1,11 @@
+\newpage
+\section{Analiza problemu}
+G\l{}\'{o}wnym wyzwaniem w obliczeniach wielow\k{a}tkowych jest taki podzia\l{} pracy pomi\k{e}dzy w\k{a}tki robocze, aby zminimalizowa\'{c} narzut synchronizacji oraz unikn\k{a}\'{c} konflikt\'{o}w w pami\k{e}ci podr\k{e}cznej procesora.
+
+\subsection{Dekompozycja danych i unikanie zjawiska \textit{false sharing}}
+Obliczanie sumy prostok\k{a}t\'{o}w w ca\l{}kowaniu numerycznym jest problemem idealnie r\'{o}wnoleg\l{}ym (\textit{embarrassingly parallel}), poniewa\.{z} warto\'{s}\'{c} funkcji w punkcie $x_i$ nie zale\.{z}y od wynik\'{o}w dla innych punkt\'{o}w. Gdyby jednak wszystkie w\k{a}tki modyfikowa\l{}y wsp\'{o}ln\k{a} zmienn\k{a} sumy chronion\k{a} muteksem (\texttt{std::mutex}) lub zapisywa\l{}y wyniki bezpo\'{s}rednio do s\k{a}siednich kom\'{o}rek wsp\'{o}lnej tablicy w ka\.{z}dej iteracji, nast\k{a}pi\l{}aby degradacja wydajno\'{s}ci wywo\l{}ana uniewa\.{z}nianiem linii pami\k{e}ci podr\k{e}cznej L1/L2 (\textit{false sharing}).
+
+W zaimplementowanym rozwi\k{a}zaniu ka\.{z}dy w\k{a}tek gromadzi sum\k{e} w zmiennej lokalnej \texttt{local\_sum} na w\l{}asnym stosie, a zapis do wektora wynikowego \texttt{partial\_sums[thread\_id]} wykonuje wy\l{}\k{a}cznie raz -- po zako\'{n}czeniu swojej p\k{e}tli.
+
+\subsection{Prawo Amdahla i wp\l{}yw architektury sprz\k{e}towej}
+Zgodnie z prawem Amdahla maksymalne przyspieszenie $S(p)$ na $p$ jednostkach wykonawczych jest ograniczone cz\k{e}\'{s}ci\k{a} sekwencyjn\k{a} programu oraz fizyczn\k{a} liczb\k{a} rdzeni procesora. Po przekroczeniu liczby dost\k{e}pnych w\k{a}tk\'{o}w sprz\k{e}towych CPU (SMT / Hyper-Threading) dalsze zwi\k{e}kszanie liczby w\k{a}tk\'{o}w programowych (a\.{z} do 50) nie przyspiesza oblicze\'{n}, a wr\k{e}cz wprowadza dodatkowy koszt tworzenia obiekt\'{o}w \texttt{std::thread} i prze\l{}\k{a}czania kontekstu przez system operacyjny.
