@@ -1,7 +1,7 @@
 \babel@toc {polish}{}\relax 
-\contentsline {figure}{\numberline {4.1}{\ignorespaces Zale\.{z}no\'{s}\'{c} czasu oblicze\'{n} liczby $\pi $ od liczby w\k {a}tk\'{o}w dla trzech g\k {e}sto\'{s}ci podzia\l {}u.}}{9}{figure.caption.3}%
-\contentsline {figure}{\numberline {4.2}{\ignorespaces Czas oblicze\'{n} dla \,000\,000\,000$ podzia\l {}\'{o}w w funkcji liczby w\k {a}tk\'{o}w.}}{9}{figure.caption.4}%
-\contentsline {figure}{\numberline {4.3}{\ignorespaces Wykres przyspieszenia (\textit {Speedup} 02_menedzer_zadan.png(p) = T(1)/T(p)$) na tle idealnego skalowania liniowego.}}{10}{figure.caption.5}%
-\contentsline {figure}{\numberline {4.4}{\ignorespaces Zrzut ekranu: \texttt {01\_konsola.png}}}{11}{figure.caption.6}%
-\contentsline {figure}{\numberline {4.5}{\ignorespaces Zrzut ekranu: \texttt {02\_menedzer\_zadan.png}}}{11}{figure.caption.7}%
-\contentsline {figure}{\numberline {4.6}{\ignorespaces Eksperyment por\'{o}wnawczy: czas oblicze\'{n} dla szeregu Ramanujana oraz algorytmu Gaussa--Legendre'a (1--50 w\k {a}tk\'{o}w).}}{12}{figure.caption.8}%
+\contentsline {figure}{\numberline {4.1}{\ignorespaces Zale\.{z}no\'{s}\'{c} czasu oblicze\'{n} liczby $\pi $ od liczby w\k {a}tk\'{o}w dla trzech g\k {e}sto\'{s}ci podzia\l {}u.}}{10}{figure.caption.3}%
+\contentsline {figure}{\numberline {4.2}{\ignorespaces Czas oblicze\'{n} dla \,000\,000\,000$ podzia\l {}\'{o}w w funkcji liczby w\k {a}tk\'{o}w.}}{10}{figure.caption.4}%
+\contentsline {figure}{\numberline {4.3}{\ignorespaces Wykres przyspieszenia (\textit {Speedup} 02_menedzer_zadan.png(p) = T(1)/T(p)$) na tle idealnego skalowania liniowego.}}{11}{figure.caption.5}%
+\contentsline {figure}{\numberline {4.4}{\ignorespaces Zrzut ekranu: \texttt {01\_konsola.png}}}{12}{figure.caption.6}%
+\contentsline {figure}{\numberline {4.5}{\ignorespaces Zrzut ekranu: \texttt {02\_menedzer\_zadan.png}}}{12}{figure.caption.7}%
+\contentsline {figure}{\numberline {4.6}{\ignorespaces Eksperyment por\'{o}wnawczy: czas oblicze\'{n} dla szeregu Ramanujana oraz algorytmu Gaussa--Legendre'a (1--50 w\k {a}tk\'{o}w).}}{13}{figure.caption.8}%
